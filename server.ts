@@ -5,7 +5,6 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { createServer as createViteServer } from 'vite';
 import { CHANNELS, getChannelById } from './src/data/channels';
 import { generateDailyFallbackEpg } from './src/data/epgSchedules';
 import type { EpgProgram, StreamSource } from './src/types/tv';
@@ -30,6 +29,10 @@ app.use('/api', (req, res, next) => {
     return;
   }
   next();
+});
+
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true, service: 'zio-enzuccio-tv' });
 });
 
 // ============================================================================
@@ -1238,7 +1241,7 @@ async function startServer() {
   if (process.env.NODE_ENV === 'production') {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
-    app.get('/{*splat}', (_req, res) => {
+    app.use((_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   } else {
@@ -1291,6 +1294,7 @@ export class ErrorOverlay extends HTMLElement {}
 `);
     });
 
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
