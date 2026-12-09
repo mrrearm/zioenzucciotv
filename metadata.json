@@ -1,0 +1,6 @@
+{
+  "name": "Zio Enzuccio TV",
+  "description": "Diretta TV italiana e Svizzera Italiana con RSI LA 1, RSI LA 2, TV8, Canale 5, Rai, Mediaset, LA7 e palinsesto giornaliero via Shaka Player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

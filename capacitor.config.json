@@ -1,0 +1,23 @@
+{
+  "appId": "io.github.mrrearm.zioenzucciotv",
+  "appName": "Zio Enzuccio TV",
+  "webDir": "dist",
+  "backgroundColor": "#161A20",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#161A20",
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#161A20"
+    }
+  }
+}

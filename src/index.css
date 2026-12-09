@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-blue: #3B82F6;
+  --color-brand-blue-soft: #60A5FA;
+  --color-brand-azure: #38BDF8;
+  --color-brand-sky: #7DD3FC;
+  --color-brand-ice: #BAE6FD;
+  --color-surface-canvas: #161A20;
+  --color-surface-panel: #1F2530;
+  --color-surface-elevated: #252D3A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #161A20;
+    color: #BAE6FD;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Android & iOS system bars safe-area protection:
+   never cover the top status bar (battery % + clock) or bottom navigation buttons */
+.safe-top-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-app-shell {
+  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .safe-app-shell {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Prevent background scrolling when fixed fullscreen fallback is active */
+body.zio-fs-lock {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+
+/* Fixed fullscreen overlay fallback when native Fullscreen API is unavailable (e.g. iOS Safari) */
+.player-stage-fixed-fs {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  aspect-ratio: auto !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  z-index: 9999 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: #000 !important;
+}
+
+/* Native fullscreen styling for Mobile, Desktop & Smart TVs */
+.player-stage:fullscreen,
+.player-stage:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  aspect-ratio: auto !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: #000 !important;
+}
+
+/* Inner landscape rotator: guarantees true horizontal orientation even if OS/iframe blocks orientation.lock() */
+.player-inner-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.player-inner-stage.force-landscape-rotate {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: var(--fs-viewport-h, 100vh) !important;
+  height: var(--fs-viewport-w, 100vw) !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: translate(-50%, -50%) rotate(90deg) !important;
+  transform-origin: center center !important;
+  background-color: #000 !important;
+  z-index: 10000 !important;
+}
+
+/* Focus rings optimized for TV D-pad & keyboard navigation */
+.tv-focusable:focus-visible {
+  outline: 3px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
