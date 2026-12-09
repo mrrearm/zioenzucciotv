@@ -87,10 +87,19 @@ const stylesXml = `<?xml version="1.0" encoding="utf-8"?>
 `;
 fs.writeFileSync(path.join(valuesDir, 'styles.xml'), stylesXml, 'utf8');
 
-// Android 15+ (API 35) explicit opt-out from forced edge-to-edge overlap
-const valuesV35Dir = path.join(resDir, 'values-v35');
-fs.mkdirSync(valuesV35Dir, { recursive: true });
-const stylesV35Xml = `<?xml version="1.0" encoding="utf-8"?>
+// Android 15+ (API 35) explicit opt-out from forced edge-to-edge overlap (only when compileSdkVersion >= 35)
+const variablesGradlePath = path.join(rootDir, 'android', 'variables.gradle');
+let compileSdk = 35;
+if (fs.existsSync(variablesGradlePath)) {
+  const varsText = fs.readFileSync(variablesGradlePath, 'utf8');
+  const match = varsText.match(/compileSdkVersion\s*=\s*(\d+)/);
+  if (match) compileSdk = Number(match[1]);
+}
+
+if (compileSdk >= 35) {
+  const valuesV35Dir = path.join(resDir, 'values-v35');
+  fs.mkdirSync(valuesV35Dir, { recursive: true });
+  const stylesV35Xml = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="colorPrimary">#1C212A</item>
@@ -115,7 +124,8 @@ const stylesV35Xml = `<?xml version="1.0" encoding="utf-8"?>
     </style>
 </resources>
 `;
-fs.writeFileSync(path.join(valuesV35Dir, 'styles.xml'), stylesV35Xml, 'utf8');
+  fs.writeFileSync(path.join(valuesV35Dir, 'styles.xml'), stylesV35Xml, 'utf8');
+}
 
 // 3. Patch MainActivity.java to apply WindowInsets padding for top status bar & bottom navigation bar
 //    AND configure WebView for seamless autoplay + mixed-content live streams

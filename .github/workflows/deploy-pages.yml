@@ -25,11 +25,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
 
       - name: Installa dipendenze
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build produzione per mrrearm.github.io/zioenzucciotv
         env:
