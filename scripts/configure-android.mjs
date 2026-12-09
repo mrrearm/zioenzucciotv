@@ -29,10 +29,9 @@ if (fs.existsSync(fgSrc)) {
   fs.mkdirSync(drawableNodpi, { recursive: true });
   fs.copyFileSync(fgSrc, path.join(drawableNodpi, 'ic_launcher_foreground.png'));
 
-  // Remove default vector foreground/background if present so our PNG logo takes precedence
-  const drawableDir = path.join(resDir, 'drawable');
-  for (const stale of ['ic_launcher_foreground.xml']) {
-    const p = path.join(drawableDir, stale);
+  // Remove default vector foreground if present (including drawable-v24) so our PNG logo takes precedence
+  for (const dirName of ['drawable', 'drawable-v24']) {
+    const p = path.join(resDir, dirName, 'ic_launcher_foreground.xml');
     if (fs.existsSync(p)) fs.unlinkSync(p);
   }
 }
@@ -71,7 +70,6 @@ const stylesXml = `<?xml version="1.0" encoding="utf-8"?>
         <item name="android:statusBarColor">#161A20</item>
         <item name="android:navigationBarColor">#161A20</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:fitsSystemWindows">true</item>
     </style>
 
