@@ -28,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Installa dipendenze
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build produzione per mrrearm.github.io/zioenzucciotv
         env:
