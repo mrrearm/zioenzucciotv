@@ -1,9 +1,6 @@
 name: Build APK Android Zio Enzuccio TV
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:

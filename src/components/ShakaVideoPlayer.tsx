@@ -737,9 +737,17 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
           setUseOfficialEmbed(true);
           setStatus('playing');
         } else {
+          const blockedByHttpsStaticHost =
+            !backendAvailable &&
+            typeof window !== 'undefined' &&
+            window.location.protocol === 'https:' &&
+            sources.some((s) => s.url.startsWith('http://'));
+
           setStatus('error');
           setErrorDetail(
-            'Il flusso di questo canale è momentaneamente non disponibile. Premi Riprova Diretta per ricollegarti automaticamente.'
+            blockedByHttpsStaticHost
+              ? `Su GitHub Pages (HTTPS statico) il browser blocca i flussi diretti di ${channel.name}. Usa l'APK Android (dove funziona direttamente) oppure imposta VITE_API_BASE_URL con l'URL HTTPS del server.`
+              : 'Il flusso di questo canale è momentaneamente non disponibile. Premi Riprova Diretta per ricollegarti automaticamente.'
           );
         }
       };

@@ -2,27 +2,20 @@
 
 Applicazione TV in diretta (RSI LA 1, RSI LA 2, TV8, Canale 5, Rai, Mediaset, LA7 e palinsesto giornaliero) pronta per **GitHub Pages** (`https://mrrearm.github.io/zioenzucciotv/`) e **App Android (APK + PWA)**.
 
-## Pubblicazione su GitHub Pages (`mrrearm.github.io/zioenzucciotv`)
+## Pubblicazione automatica (GitHub Pages + APK Android)
 
-1. Crea il repository **`zioenzucciotv`** sull'account GitHub **`mrrearm`** (oppure collegalo se esiste già) e carica il codice sul branch `main`:
-   ```bash
-   git init
-   git branch -M main
-   git add .
-   git commit -m "Prima pubblicazione Zio Enzuccio TV"
-   git remote add origin https://github.com/mrrearm/zioenzucciotv.git
-   git push -u origin main
-   ```
-2. Su GitHub apri **Settings → Pages → Build and deployment → Source** e seleziona **GitHub Actions**.
-3. Al termine del workflow **Deploy Zio Enzuccio TV su GitHub Pages**, l'app sarà online su:
-   **`https://mrrearm.github.io/zioenzucciotv/`**
+Ad ogni push sul branch `main`, il workflow **Deploy GitHub Pages & Build APK Android** esegue in automatico:
+1. **Build & Deploy su GitHub Pages** → pubblica il sito su `https://mrrearm.github.io/zioenzucciotv/` (assicurati che in **Settings → Pages → Build and deployment → Source** sia selezionato **GitHub Actions**).
+2. **Build APK Android** → compila automaticamente **`ZioEnzuccioTV-Android.apk`** scaricabile dalla scheda **Actions → Artifacts (`ZioEnzuccioTV-Android-APK`)** con:
+   - **Icona app** dal logo caricato (standard + adaptive icon).
+   - **Protezione barre di sistema Android**: la barra superiore (orario e percentuale batteria) e la barra inferiore (pulsanti di navigazione) restano sempre visibili (anche su Android 15+).
+   - **RSI LA 1, RSI LA 2, TV8, Rai e Mediaset pronti direttamente nell'app Android** senza blocchi Mixed Content.
 
-> **Opzionale (Proxy RSI & Guida TV Live da server):** se desideri collegare anche il proxy live da GitHub Pages e dall'APK Android, vai in **Settings → Secrets and variables → Actions → Variables** e aggiungi `VITE_API_BASE_URL` con l'URL pubblico del tuo server pubblicato.
+## Abilitare RSI LA 1 e RSI LA 2 anche online su GitHub Pages (`mrrearm.github.io/zioenzucciotv`)
 
-## Scaricare l'App Android (`.apk`)
-
-- Ad ogni push su `main`, il workflow **Build APK Android Zio Enzuccio TV** compila automaticamente l'APK Android con:
-  - **Icona app** generata dal logo ufficiale di Zio Enzuccio TV (standard + adaptive icon).
-  - **Protezione barre di sistema Android**: la barra superiore con orario e percentuale batteria e la barra inferiore dei pulsanti di navigazione restano sempre visibili e non vengono mai coperte dall'app (incluso Android 15+).
-- Apri la scheda **Actions → Build APK Android Zio Enzuccio TV → Artifacts** e scarica **`ZioEnzuccioTV-Android-APK`**.
-- Inoltre, aprendo `https://mrrearm.github.io/zioenzucciotv/` da Chrome su Android o Safari su iPhone, puoi installarla subito come **App (PWA)** tramite il pulsante **Installa App** nell'intestazione.
+GitHub Pages è un hosting **statico solo HTTPS** (senza server Node.js), quindi i browser bloccano i flussi HTTP diretti di RSI LA 1 e RSI LA 2 per sicurezza Mixed Content. Per vederli direttamente anche su `mrrearm.github.io/zioenzucciotv`:
+1. Pubblica il backend di questo progetto (es. Cloud Run / Render / Railway — `npm run build && npm start`) per ottenere un URL HTTPS pubblico.
+2. Nel repository GitHub vai su **Settings → Secrets and variables → Actions → Variables** e aggiungi la variabile:
+   - **Nome:** `VITE_API_BASE_URL`
+   - **Valore:** l'URL HTTPS del tuo server pubblicato (es. `https://tuo-server.example.com`)
+3. Riavvia il workflow dalla scheda **Actions**: GitHub Pages userà automaticamente il proxy HTTPS per **RSI LA 1**, **RSI LA 2**, **TV8**, **Rai 4/5/Movie/Premium** e la guida TV live.
