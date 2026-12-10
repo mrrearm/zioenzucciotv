@@ -22,6 +22,18 @@
     background-color: #161A20;
     color: #BAE6FD;
     color-scheme: dark;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   h1, h2, h3, h4 {

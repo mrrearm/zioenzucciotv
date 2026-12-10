@@ -16,9 +16,9 @@ export const PWAInstallButton: React.FC = () => {
         type="button"
         onClick={() => void install()}
         aria-label="Installa Zio Enzuccio TV come app"
-        className="tv-focusable min-h-[40px] px-3 py-2 rounded-xl bg-[#252D3A] hover:bg-[#2F3A4B] border border-sky-400/35 text-sky-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+        className="tv-focusable min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#252D3A] hover:bg-[#2F3A4B] border border-sky-400/35 text-sky-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
       >
-        <Download className="w-4 h-4 text-sky-400" />
+        <Download className="w-4 h-4 text-sky-400 shrink-0" />
         <span className="hidden sm:inline">Installa App</span>
         <span className="sm:hidden">App</span>
       </button>
@@ -32,10 +32,10 @@ export const PWAInstallButton: React.FC = () => {
           type="button"
           onClick={() => setShowIOSGuide(true)}
           aria-label="Come installare Zio Enzuccio TV su iPhone o iPad"
-          className="tv-focusable min-h-[40px] px-3 py-2 rounded-xl bg-[#252D3A] hover:bg-[#2F3A4B] border border-sky-400/35 text-sky-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+          className="tv-focusable min-h-[40px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#252D3A] hover:bg-[#2F3A4B] border border-sky-400/35 text-sky-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
         >
-          <Download className="w-4 h-4 text-sky-400" />
-          <span>Installa</span>
+          <Download className="w-4 h-4 text-sky-400 shrink-0" />
+          <span>App</span>
         </button>
 
         {showIOSGuide && (

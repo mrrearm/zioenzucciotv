@@ -1154,20 +1154,20 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
           {/* Official RaiPlay direct live embed (plays directly from user's Italian IP with zero server geo-block) */}
           {useOfficialEmbed && officialEmbedUrl && (
             <div className="absolute inset-0 z-10 flex flex-col bg-black">
-              <div className="h-12 shrink-0 bg-[#161A20] border-b border-[#2E3746] px-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
+              <div className="h-12 shrink-0 bg-[#161A20] border-b border-[#2E3746] px-2.5 sm:px-3 flex items-center justify-between gap-1.5 sm:gap-2 min-w-0">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
                   <span
-                    className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-[11px] shrink-0 ring-1 ring-white/15"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-bold text-[10px] sm:text-[11px] shrink-0 ring-1 ring-white/15"
                     style={{ backgroundColor: channel.accentBg, color: channel.accentText }}
                   >
                     {channel.shortCode}
                   </span>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
                       <span className="text-xs sm:text-sm font-bold text-blue-300 truncate">
                         {channel.name}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-sky-400 whitespace-nowrap">
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-sky-400 whitespace-nowrap shrink-0">
                         <span className="w-1.5 h-1.5 rounded-full bg-sky-400" aria-hidden="true" />
                         RAIPLAY LIVE
                       </span>
@@ -1181,7 +1181,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     onClick={onPrevChannel}
                     aria-label="Canale precedente"
                     title="Canale precedente"
-                    className="tv-focusable min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#2A3342] text-sky-200 flex items-center justify-center transition-colors"
+                    className="tv-focusable hidden sm:flex min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#2A3342] text-sky-200 items-center justify-center transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1190,7 +1190,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     onClick={onNextChannel}
                     aria-label="Canale successivo"
                     title="Canale successivo"
-                    className="tv-focusable min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#2A3342] text-sky-200 flex items-center justify-center transition-colors"
+                    className="tv-focusable hidden sm:flex min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#2A3342] text-sky-200 items-center justify-center transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1198,7 +1198,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     type="button"
                     onClick={() => setShowChannelSwitcher((prev) => !prev)}
                     aria-label="Apri elenco rapido canali"
-                    className="tv-focusable min-h-[36px] px-2.5 rounded-lg bg-[#232B38] hover:bg-[#2E3848] text-sky-100 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                    className="tv-focusable min-h-[36px] px-2 sm:px-2.5 rounded-lg bg-[#232B38] hover:bg-[#2E3848] text-sky-100 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                   >
                     <ListVideo className="w-3.5 h-3.5 text-sky-300" />
                     <span className="hidden sm:inline">Canali</span>
@@ -1207,7 +1207,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     type="button"
                     onClick={() => onToggleFavorite(channel.id)}
                     aria-label={isFavorite ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
-                    className="tv-focusable min-h-[36px] min-w-[36px] rounded-lg hover:bg-[#2A3342] text-white flex items-center justify-center transition-colors"
+                    className="tv-focusable min-h-[36px] min-w-[34px] sm:min-w-[36px] rounded-lg hover:bg-[#2A3342] text-white flex items-center justify-center transition-colors"
                   >
                     <Star
                       className={`w-4 h-4 ${
@@ -1219,7 +1219,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     type="button"
                     onClick={() => onOpenSchedule(channel)}
                     aria-label="Apri palinsesto canale"
-                    className="tv-focusable min-h-[36px] px-2 rounded-lg hover:bg-[#2A3342] text-sky-200 text-xs font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+                    className="tv-focusable hidden sm:inline-flex min-h-[36px] px-2 rounded-lg hover:bg-[#2A3342] text-sky-200 text-xs font-medium items-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <Calendar className="w-3.5 h-3.5 text-sky-300" />
                     <span className="hidden lg:inline">Palinsesto</span>
@@ -1229,7 +1229,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Apri diretta RaiPlay a schermo pieno nella scheda dedicata"
-                    className="tv-focusable min-h-[36px] px-2.5 rounded-lg bg-[#232B38] hover:bg-[#2E3848] border border-sky-400/30 text-sky-200 text-xs font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+                    className="tv-focusable min-h-[36px] px-2 sm:px-2.5 rounded-lg bg-[#232B38] hover:bg-[#2E3848] border border-sky-400/30 text-sky-200 text-xs font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap"
                   >
                     <ExternalLink className="w-3.5 h-3.5 text-sky-300" />
                     <span className="hidden sm:inline">RaiPlay</span>
@@ -1242,7 +1242,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                         ? 'Esci da schermo intero'
                         : 'Schermo intero orizzontale (Mobile e TV)'
                     }
-                    className="tv-focusable min-h-[36px] px-2.5 rounded-lg bg-blue-600 hover:bg-sky-500 text-sky-50 font-semibold text-xs inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+                    className="tv-focusable min-h-[36px] px-2 sm:px-2.5 rounded-lg bg-blue-600 hover:bg-sky-500 text-sky-50 font-semibold text-xs inline-flex items-center gap-1 transition-colors whitespace-nowrap"
                   >
                     {isFullscreen ? (
                       <Minimize className="w-3.5 h-3.5" />
@@ -1365,15 +1365,15 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                 </button>
               </div>
 
-              {/* Group filter tabs */}
-              <div className="px-3 py-2 border-b border-[#2E3746] flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0">
+              {/* Group filter tabs (wrap vertically, no horizontal drag) */}
+              <div className="px-3 py-2 border-b border-[#2E3746] flex flex-wrap items-center gap-1 shrink-0">
                 {QUICK_SWITCH_GROUPS.map((g) => (
                   <button
                     key={g.id}
                     type="button"
                     onClick={() => setSwitcherGroup(g.id)}
                     aria-pressed={switcherGroup === g.id}
-                    className={`tv-focusable min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                    className={`tv-focusable min-h-[32px] px-2 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors ${
                       switcherGroup === g.id
                         ? 'bg-blue-600 text-sky-50'
                         : 'bg-[#222936] text-sky-300/85 hover:text-sky-100'
@@ -1431,32 +1431,32 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
           {/* Top Broadcast Scrim Overlay */}
           {!useOfficialEmbed && (
           <div
-            className={`absolute top-0 inset-x-0 z-30 bg-gradient-to-b from-black/80 via-black/45 to-transparent px-4 pt-3.5 pb-8 flex items-start justify-between gap-3 transition-opacity duration-200 ${
+            className={`absolute top-0 inset-x-0 z-30 bg-gradient-to-b from-black/80 via-black/45 to-transparent px-2.5 sm:px-4 pt-2.5 sm:pt-3.5 pb-6 sm:pb-8 flex items-start justify-between gap-2 sm:gap-3 transition-opacity duration-200 ${
               showControls || status !== 'playing' || showChannelSwitcher
                 ? 'opacity-100'
                 : 'opacity-0 pointer-events-none'
             }`}
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 shadow-md ring-1 ring-white/20"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center font-bold text-[11px] sm:text-xs shrink-0 shadow-md ring-1 ring-white/20"
                 style={{ backgroundColor: channel.accentBg, color: channel.accentText }}
               >
                 {channel.shortCode}
               </div>
               <div className="min-w-0 text-white">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-base sm:text-lg font-bold truncate leading-tight text-sky-50">
+                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                  <h2 className="text-sm sm:text-lg font-bold truncate leading-tight text-sky-50">
                     {channel.name}
                   </h2>
                   {status === 'playing' && (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 whitespace-nowrap">
+                    <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 whitespace-nowrap shrink-0">
                       <span className="w-2 h-2 rounded-full bg-sky-400" aria-hidden="true" />
                       IN DIRETTA
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-sky-200/90 truncate">
+                <p className="text-[11px] sm:text-xs text-sky-200/90 truncate">
                   {currentProgram
                     ? `${formatItalianTime(currentProgram.startTime)} · ${currentProgram.title}`
                     : `${channel.network} · Lingua Italiana`}
@@ -1464,14 +1464,14 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowChannelSwitcher((prev) => !prev)}
                 aria-expanded={showChannelSwitcher}
                 aria-label="Apri elenco rapido canali"
                 title="Cambia canale (tasto C)"
-                className="tv-focusable min-h-[44px] px-3 rounded-xl bg-black/45 hover:bg-black/70 text-sky-100 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                className="tv-focusable min-h-[38px] sm:min-h-[44px] px-2.5 sm:px-3 rounded-xl bg-black/45 hover:bg-black/70 text-sky-100 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <ListVideo className="w-4 h-4 text-sky-300" />
                 <span className="hidden sm:inline">Canali</span>
@@ -1483,10 +1483,10 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                 aria-label={isFavorite ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
                 aria-pressed={isFavorite}
                 title={isFavorite ? 'Nei preferiti' : 'Aggiungi ai preferiti'}
-                className="tv-focusable min-h-[44px] min-w-[44px] rounded-xl bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
+                className="tv-focusable min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] rounded-xl bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition-colors"
               >
                 <Star
-                  className={`w-5 h-5 ${
+                  className={`w-4 h-4 sm:w-5 sm:h-5 ${
                     isFavorite ? 'fill-sky-400 text-sky-400' : 'text-white/90'
                   }`}
                 />
@@ -1497,7 +1497,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                 onClick={() => onOpenSchedule(channel)}
                 aria-label="Apri palinsesto canale"
                 title="Palinsesto"
-                className="tv-focusable min-h-[44px] px-3 rounded-xl bg-black/45 hover:bg-black/70 text-sky-100 text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                className="tv-focusable min-h-[38px] sm:min-h-[44px] px-2.5 sm:px-3 rounded-xl bg-black/45 hover:bg-black/70 text-sky-100 text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <Calendar className="w-4 h-4 text-sky-300" />
                 <span className="hidden sm:inline">Palinsesto</span>
@@ -1525,14 +1525,14 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 text-white">
+            <div className="flex items-center justify-between gap-1.5 sm:gap-2 text-white">
               {/* Left controls: Play/Pause, Prev/Next Channel, Volume */}
-              <div className="flex items-center gap-1 sm:gap-1.5">
+              <div className="flex items-center gap-0.5 sm:gap-1.5">
                 <button
                   type="button"
                   onClick={handleTogglePlay}
                   aria-label={isPlaying ? 'Pausa' : 'Riproduci'}
-                  className="tv-focusable min-h-[44px] min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
+                  className="tv-focusable min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
                 >
                   {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
                 </button>
@@ -1542,7 +1542,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                   onClick={onPrevChannel}
                   aria-label="Canale precedente"
                   title="Canale precedente"
-                  className="tv-focusable min-h-[44px] min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
+                  className="tv-focusable min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -1552,7 +1552,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                   onClick={onNextChannel}
                   aria-label="Canale successivo"
                   title="Canale successivo"
-                  className="tv-focusable min-h-[44px] min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
+                  className="tv-focusable min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -1562,7 +1562,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                     type="button"
                     onClick={handleToggleMute}
                     aria-label={isMuted ? 'Attiva audio' : 'Disattiva audio'}
-                    className="tv-focusable min-h-[44px] min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
+                    className="tv-focusable min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
                   >
                     {isMuted || volume === 0 ? (
                       <VolumeX className="w-5 h-5 text-sky-300" />
@@ -1584,14 +1584,14 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
               </div>
 
               {/* Right controls: Optional Video Quality / Audio selector & Horizontal Landscape Fullscreen */}
-              <div className="flex items-center gap-1.5 relative">
+              <div className="flex items-center gap-1 sm:gap-1.5 relative shrink-0">
                 {hasTrackChoices && (
                   <button
                     type="button"
                     onClick={() => setShowSettingsMenu((prev) => !prev)}
                     aria-label="Qualità video e audio"
                     aria-expanded={showSettingsMenu}
-                    className="tv-focusable min-h-[44px] min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
+                    className="tv-focusable min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] rounded-xl hover:bg-white/15 flex items-center justify-center transition-colors"
                   >
                     <Settings className="w-5 h-5" />
                   </button>
@@ -1606,7 +1606,7 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
                       : 'Schermo intero orizzontale (Mobile e TV)'
                   }
                   title="Schermo intero orizzontale (tasto F)"
-                  className="tv-focusable min-h-[44px] px-3 rounded-xl bg-blue-600 hover:bg-sky-500 text-sky-50 font-semibold text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shadow-sm"
+                  className="tv-focusable min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-3 rounded-xl bg-blue-600 hover:bg-sky-500 text-sky-50 font-semibold text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shadow-sm"
                 >
                   {isFullscreen ? (
                     <>
@@ -1688,8 +1688,8 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
       </div>
 
       {/* Dark Gray info strip directly below the video stage with Blue & Light Sky-Blue text */}
-      <div className="mt-3.5 bg-[#1F2530] rounded-2xl border border-[#2E3746] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="min-w-0">
+      <div className="mt-3.5 bg-[#1F2530] rounded-2xl border border-[#2E3746] px-3.5 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 overflow-hidden">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-sky-300/85">
             <span className="font-mono font-semibold text-blue-400 tabular-nums">
               Canale {channel.lcn}
@@ -1699,12 +1699,12 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
             <span aria-hidden="true">·</span>
             <span>{channel.language}</span>
           </div>
-          <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <p className="text-sm sm:text-base font-bold text-blue-300 truncate">
+          <div className="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline gap-x-3 gap-y-0.5 min-w-0">
+            <p className="text-sm sm:text-base font-bold text-blue-300 truncate max-w-full">
               {currentProgram ? `In onda: ${currentProgram.title}` : channel.name}
             </p>
             {nextProgram && (
-              <p className="text-xs text-sky-300/80 truncate">
+              <p className="text-xs text-sky-300/80 truncate max-w-full">
                 A seguire alle{' '}
                 <span className="font-mono tabular-nums text-sky-200">
                   {formatItalianTime(nextProgram.startTime)}
@@ -1715,22 +1715,22 @@ export const ShakaVideoPlayer: React.FC<ShakaVideoPlayerProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto shrink-0">
           <button
             type="button"
             onClick={() => setShowChannelSwitcher((prev) => !prev)}
-            className="tv-focusable min-h-[44px] px-3.5 py-2 rounded-xl border border-[#344054] bg-[#252D3A] hover:border-sky-400/70 text-sky-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            className="tv-focusable min-h-[44px] min-w-0 px-3 sm:px-3.5 py-2 rounded-xl border border-[#344054] bg-[#252D3A] hover:border-sky-400/70 text-sky-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <ListVideo className="w-4 h-4 text-sky-400" />
-            Cambia Canale
+            <ListVideo className="w-4 h-4 text-sky-400 shrink-0" />
+            <span className="truncate">Cambia Canale</span>
           </button>
           <button
             type="button"
             onClick={() => onOpenSchedule(channel)}
-            className="tv-focusable min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sky-50 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            className="tv-focusable min-h-[44px] min-w-0 px-3 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sky-50 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <Calendar className="w-4 h-4 text-sky-200" />
-            Scheda Palinsesto
+            <Calendar className="w-4 h-4 text-sky-200 shrink-0" />
+            <span className="truncate">Palinsesto</span>
           </button>
         </div>
       </div>

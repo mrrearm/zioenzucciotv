@@ -74,26 +74,26 @@ export const ChannelScheduleDrawer: React.FC<ChannelScheduleDrawerProps> = ({
         </div>
 
         {/* Action Strip */}
-        <div className="px-5 py-3 bg-[#1F2530] border-b border-[#2E3746] flex items-center gap-2.5">
+        <div className="px-4 sm:px-5 py-3 bg-[#1F2530] border-b border-[#2E3746] flex items-center gap-2">
           <button
             type="button"
             onClick={() => {
               onWatchChannel(channel);
               onClose();
             }}
-            className="tv-focusable flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sky-50 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+            className="tv-focusable flex-1 min-w-0 min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sky-50 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors whitespace-nowrap"
           >
-            <Play className="w-4 h-4 fill-current" />
-            Guarda in Diretta
+            <Play className="w-4 h-4 fill-current shrink-0" />
+            <span className="truncate">Guarda in Diretta</span>
           </button>
 
           <button
             type="button"
             onClick={() => onToggleFavorite(channel.id)}
-            className="tv-focusable min-h-[44px] px-3.5 py-2 rounded-xl border border-[#344054] bg-[#252D3A] hover:border-sky-400/60 text-sky-200 text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            className="tv-focusable min-h-[44px] px-3 sm:px-3.5 py-2 rounded-xl border border-[#344054] bg-[#252D3A] hover:border-sky-400/60 text-sky-200 text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
           >
             <Star
-              className={`w-4 h-4 ${
+              className={`w-4 h-4 shrink-0 ${
                 isFavorite ? 'fill-sky-400 text-sky-400' : 'text-sky-300/60'
               }`}
             />
@@ -117,8 +117,8 @@ export const ChannelScheduleDrawer: React.FC<ChannelScheduleDrawerProps> = ({
                   key={`${program.id}-${idx}`}
                   className={`py-4 first:pt-1 ${isPast ? 'opacity-55' : ''}`}
                 >
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-24 shrink-0 pt-0.5">
+                  <div className="flex items-start gap-3">
+                    <div className="w-[78px] sm:w-24 shrink-0 pt-0.5">
                       <p
                         className={`font-mono text-xs font-semibold tabular-nums ${
                           isLive ? 'text-sky-400' : 'text-sky-300/75'
@@ -209,7 +209,7 @@ export const FullEpgView: React.FC<FullEpgViewProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-[#161A20] border border-[#2E3746] rounded-xl overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#161A20] border border-[#2E3746] rounded-xl w-full md:w-auto">
           {[
             { id: 'all', label: 'Tutti' },
             { id: 'featured', label: 'In Rilievo' },
@@ -221,7 +221,7 @@ export const FullEpgView: React.FC<FullEpgViewProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setGroupFilter(tab.id as typeof groupFilter)}
-              className={`tv-focusable min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`tv-focusable flex-1 sm:flex-initial min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap text-center ${
                 groupFilter === tab.id
                   ? 'bg-blue-600 text-sky-50 shadow-xs'
                   : 'text-sky-300/80 hover:text-sky-100'
@@ -242,7 +242,7 @@ export const FullEpgView: React.FC<FullEpgViewProps> = ({
           return (
             <article
               key={ch.id}
-              className="bg-[#1F2530] rounded-2xl border border-[#2E3746] p-4 sm:p-5 flex flex-col justify-between gap-4"
+              className="min-w-0 overflow-hidden bg-[#1F2530] rounded-2xl border border-[#2E3746] p-4 sm:p-5 flex flex-col justify-between gap-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">

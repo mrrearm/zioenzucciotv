@@ -206,22 +206,22 @@ export default function App() {
   );
 
   return (
-    <div className="safe-app-shell min-h-screen bg-[#161A20] text-[#BAE6FD] flex flex-col">
+    <div className="safe-app-shell min-h-screen w-full max-w-full overflow-x-clip bg-[#161A20] text-[#BAE6FD] flex flex-col">
       {/* Top Bar Contract: Clean 3-Zone Dark Gray Header with Android/iOS status-bar safe area */}
-      <header className="safe-top-header sticky top-0 z-40 bg-[#1C212A]/95 backdrop-blur-md border-b border-[#2C3442]">
-        <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8">
+      <header className="safe-top-header sticky top-0 z-40 w-full bg-[#1C212A]/95 backdrop-blur-md border-b border-[#2C3442]">
+        <div className="max-w-7xl mx-auto h-14 sm:h-16 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-6">
           {/* Zone 1: Brand Logo & Single-Line Wordmark */}
           <button
             type="button"
             onClick={() => setActiveView('diretta')}
-            className="tv-focusable flex items-center gap-3 rounded-xl focus-visible:outline-none whitespace-nowrap shrink-0"
+            className="tv-focusable flex items-center gap-2 sm:gap-3 rounded-xl focus-visible:outline-none min-w-0 shrink"
           >
             <img
               src={APP_LOGO_URL}
               alt="Logo Zio Enzuccio TV"
-              className="w-10 h-10 rounded-full object-cover ring-2 ring-sky-400/80 shadow-sm shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-sky-400/80 shadow-sm shrink-0"
             />
-            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-blue-400 whitespace-nowrap shrink-0">
+            <span className="font-display text-base sm:text-xl font-extrabold tracking-tight text-blue-400 truncate">
               Zio Enzuccio TV
             </span>
           </button>
@@ -229,7 +229,7 @@ export default function App() {
           {/* Zone 2: 4 Single-Line Navigation Links */}
           <nav
             aria-label="Navigazione principale"
-            className="hidden md:flex items-center gap-6 text-sm font-semibold"
+            className="hidden md:flex items-center gap-6 text-sm font-semibold shrink-0"
           >
             {(
               [
@@ -258,28 +258,29 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Install App (PWA) + Guida TV */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <PWAInstallButton />
             <button
               type="button"
               onClick={() => setActiveView('palinsesto')}
-              className="tv-focusable min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sky-50 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+              className="tv-focusable min-h-[40px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sky-50 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 sm:gap-2 transition-colors whitespace-nowrap shrink-0"
             >
-              <Calendar className="w-4 h-4 text-sky-200" />
-              <span>Guida TV</span>
+              <Calendar className="w-4 h-4 text-sky-200 shrink-0" />
+              <span className="sm:hidden">Guida</span>
+              <span className="hidden sm:inline">Guida TV</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-8">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-7 space-y-6 sm:space-y-8 overflow-x-clip">
         {/* VIEW: DIRETTA (Hero Shaka Player + 4 Featured in Rilievo + Rai + Mediaset + LA7 & Altri) */}
         {activeView === 'diretta' && (
           <>
             {/* Player Stage + Active Channel Schedule Card */}
-            <div ref={playerTopRef} className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-              <div className="xl:col-span-8">
+            <div ref={playerTopRef} className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+              <div className="xl:col-span-8 min-w-0">
                 <ShakaVideoPlayer
                   channel={activeChannel}
                   allChannels={CHANNELS}
@@ -297,7 +298,7 @@ export default function App() {
               {/* Active Channel Quick Schedule Side Card */}
               <aside
                 aria-label={`Palinsesto rapido di ${activeChannel.name}`}
-                className="xl:col-span-4 bg-[#1F2530] rounded-2xl border border-[#2E3746] flex flex-col overflow-hidden"
+                className="xl:col-span-4 min-w-0 bg-[#1F2530] rounded-2xl border border-[#2E3746] flex flex-col overflow-hidden"
               >
                 <div className="px-5 py-4 border-b border-[#2E3746] bg-[#1A202A] flex items-center justify-between gap-3">
                   <div className="min-w-0">
@@ -357,7 +358,7 @@ export default function App() {
             {/* SEZIONE 1: 4 CANALI IN PRIMO PIANO (IN RILIEVO) */}
             <section
               aria-label="Canali in Primo Piano"
-              className="rounded-3xl bg-gradient-to-b from-[#1E2633] to-[#1A202B] border border-sky-400/25 p-5 sm:p-6 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.75)]"
+              className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#1E2633] to-[#1A202B] border border-sky-400/25 p-3.5 sm:p-6 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.75)] overflow-hidden"
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                 <div>
@@ -722,19 +723,21 @@ export default function App() {
       </main>
 
       {/* Quiet Dark Gray Footer */}
-      <footer className="mt-10 border-t border-[#2C3442] bg-[#1A202A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sky-300/75">
-          <div className="flex items-center gap-2.5">
+      <footer className="mt-10 border-t border-[#2C3442] bg-[#1A202A] w-full overflow-hidden">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 text-xs text-sky-300/75 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <img
               src={APP_LOGO_URL}
               alt="Zio Enzuccio TV"
-              className="w-7 h-7 rounded-full object-cover ring-1 ring-sky-400/50"
+              className="w-7 h-7 rounded-full object-cover ring-1 ring-sky-400/50 shrink-0"
             />
             <span className="font-semibold text-blue-400">Zio Enzuccio TV</span>
             <span aria-hidden="true">·</span>
             <span>Diretta TV in Italiano con Shaka Player</span>
           </div>
-          <p>Gestione automatica flussi DASH/HLS e Full Screen orizzontale Mobile &amp; TV</p>
+          <p className="max-w-full">
+            Gestione automatica flussi DASH/HLS e Full Screen orizzontale Mobile &amp; TV
+          </p>
         </div>
       </footer>
 

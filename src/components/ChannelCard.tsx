@@ -32,10 +32,10 @@ export const FeaturedChannelCard: React.FC<ChannelCardProps> = ({
 
   return (
     <article
-      className={`group relative rounded-2xl bg-[#232B38] transition-all duration-200 flex flex-col justify-between overflow-hidden ${
+      className={`group relative min-w-0 rounded-2xl bg-[#232B38] transition-all duration-200 flex flex-col justify-between overflow-hidden ${
         isActive
-          ? 'ring-2 ring-sky-400 shadow-[0_22px_42px_-14px_rgba(0,0,0,0.85),0_0_24px_-6px_rgba(56,189,248,0.35)] -translate-y-1'
-          : 'border border-sky-400/35 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.78)] hover:-translate-y-1 hover:shadow-[0_24px_44px_-12px_rgba(0,0,0,0.88)] hover:border-sky-400/70'
+          ? 'ring-2 ring-sky-400 shadow-[0_22px_42px_-14px_rgba(0,0,0,0.85),0_0_24px_-6px_rgba(56,189,248,0.35)] sm:-translate-y-1'
+          : 'border border-sky-400/35 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.78)] sm:hover:-translate-y-1 hover:shadow-[0_24px_44px_-12px_rgba(0,0,0,0.88)] hover:border-sky-400/70'
       }`}
     >
       {/* Top blue to light-sky-blue relief rim */}
@@ -118,18 +118,18 @@ export const FeaturedChannelCard: React.FC<ChannelCardProps> = ({
             )}
           </div>
 
-          <div className="mt-4 flex items-center gap-2">
+          <div className="mt-4 flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => onSelect(channel)}
-              className={`tv-focusable flex-1 min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
+              className={`tv-focusable flex-1 min-w-0 min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                 isActive
                   ? 'bg-sky-400 text-[#12161D]'
                   : 'bg-blue-600 hover:bg-blue-500 text-sky-50'
               }`}
             >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              {isActive ? 'In Riproduzione' : 'Guarda Diretta'}
+              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+              <span className="truncate">{isActive ? 'In onda' : 'Guarda Diretta'}</span>
             </button>
 
             <button
@@ -137,9 +137,9 @@ export const FeaturedChannelCard: React.FC<ChannelCardProps> = ({
               onClick={() => onOpenSchedule(channel)}
               aria-label={`Apri palinsesto di ${channel.name}`}
               title="Palinsesto"
-              className="tv-focusable min-h-[44px] px-3 py-2 rounded-xl bg-[#1A202A] hover:bg-[#2C3647] border border-[#313B4B] text-sky-300 hover:text-sky-100 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+              className="tv-focusable min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl bg-[#1A202A] hover:bg-[#2C3647] border border-[#313B4B] text-sky-300 hover:text-sky-100 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-4 h-4 shrink-0" />
               <span>Palinsesto</span>
             </button>
           </div>
@@ -166,7 +166,7 @@ export const StandardChannelCard: React.FC<ChannelCardProps> = ({
 
   return (
     <article
-      className={`group rounded-2xl transition-colors duration-150 p-3.5 flex flex-col justify-between ${
+      className={`group min-w-0 overflow-hidden rounded-2xl transition-colors duration-150 p-3.5 flex flex-col justify-between ${
         isActive
           ? 'bg-[#242D3C] ring-2 ring-sky-400'
           : 'bg-[#1F2530] border border-[#2E3746] hover:border-sky-400/55 hover:bg-[#232A37]'
